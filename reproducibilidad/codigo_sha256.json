@@ -1,0 +1,16 @@
+{
+  "scripts/calcular_huella_orbital.py": "acd1080f910d382864b91d79cb5b7b20dda201e6f681f3d2cd72d5b18feb6326",
+  "scripts/descargar_osm_madrid.py": "f9e7835ce95415df6a4926526fe9ec6f7c105ec09be462ab25f30fb7b400665a",
+  "scripts/descargar_viirs_madrid.py": "0308beb99964fe50585dba3f38bf2812bcfe523a5de87a906ca1eaf0447b5dae",
+  "scripts/exportar_proyectiva_wgs84.py": "754497070c640d85b45fea7211f3c20bf480d20317a39cae207d2e1db00097af",
+  "scripts/fusionar_osm_viirs_madrid.py": "9f884cae830a2844593a609c3454077c0d8aa37d5b868d129edb3a593b3f66d0",
+  "scripts/generar_referencia_regional.py": "46c336c4a14f11ac32f76ca04260a8726e4ea8d47675ccd79c6ef3b6e67ba467",
+  "scripts/generar_referencia_regional_v2.py": "504236ea0414726f0de014e8ec9d2494deaab19066ca2ebadd52b517ca084dcd",
+  "scripts/generar_referencia_regional_v3.py": "deb73b0457f28e5883bd3c628edfb34cce177ee9972b0ba56e911ddbe3a2868d",
+  "scripts/georreferenciar_iss_v3.py": "f1213021c42eeb4f52c773cf9feed8f9052d43a96ab562bf95d06bc5e3df05af",
+  "scripts/integrar_lightglue_iss_georef.py": "462995e678b8bf21502a296906bea7969cc380c6262b1420e32d877d7bf615f3",
+  "scripts/localizar_lightglue_multiescala_v2.py": "f95f3c6e1a46e40ba7549f5d159d51fa1bca0acf72962c3215f9dcd2855dbf49",
+  "scripts/localizar_viirs_orbital.py": "5b6ad295d9bf5c9b08dacc7c0261d98d4d4321d7ca2f495a5ec91d026284fc05",
+  "scripts/osm_pbf_cobertura.py": "adb4f350e3a66ba3eac667f2c180a2d29a9e57b1626bcee9a0dcbc48399ba589",
+  "scripts/preparar_osm_pbf.py": "1b7bda68692dfa065c8fecb359f5e9fce81893e787d4c7de81c413fcd1da9a79"
+}

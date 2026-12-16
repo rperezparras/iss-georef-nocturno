@@ -2,7 +2,7 @@
 
 Prototipo de investigación para **geolocalizar y georreferenciar automáticamente fotografías nocturnas de la ISS de alta y media-alta resolución espacial**. Congelación del trabajo funcional INT007.3b (Madrid y París, diciembre de 2026). No es un modelo entrenado de nuevo: utiliza SuperPoint y LightGlue preentrenados, integrados en una cadena orbital y cartográfica.
 
-**Estado de reproducibilidad:** regresión de París superada en Fénix, con GeoTIFF idéntico byte a byte al de INT007.3b. [Consultar evidencia y SHA256](reproducibilidad/VERIFICACION.md). El repositorio es público; el motor original y los datos no están incluidos. La instalación autónoma todavía no está validada.
+**Estado de reproducibilidad:** regresión de París superada en Fénix, con GeoTIFF idéntico byte a byte al de INT007.3b. [Consultar evidencia y SHA256](reproducibilidad/VERIFICACION.md). El repositorio es público; el motor original y los datos no están incluidos. Reconstrucción independiente del entorno en Fénix superada con igualdad binaria exacta. Instalador disponible.
 
 ## Inicio rápido: equipo Fénix, instalación existente
 
@@ -11,7 +11,8 @@ No reinstales paquetes ni muevas el proyecto operativo. El repositorio conserva 
 ```bash
 cd ~/ISS_GeoRef_Automatico
 ~/ISS_GeoRef_Proyecto/programas/iss-georef-desarrollo/.venv/bin/python \
-    preparar_local.py --proyecto ~/ISS_GeoRef_Proyecto
+    instalar.py              # instalador CLI
+  preparar_local.py --proyecto ~/ISS_GeoRef_Proyecto
 ```
 
 Esta preparación se hace una vez: verifica SHA256 contra los scripts activos, comprueba el parche INT002 y CUDA, guarda un inventario del entorno, respalda localmente los paquetes fuente de ISS GeoRef y prepara el primer commit Git. Si la identidad Git no está configurada, deja los archivos preparados para commit. No publica nada ni toca el proyecto original. No ejecutarla de nuevo sobre un repositorio ya inicializado.
@@ -72,6 +73,7 @@ ISS_GeoRef_Automatico/
   README.md                 # esta guia
   CHANGELOG.md
   run.sh                    # entrada sencilla
+  instalar.py              # instalador CLI
   preparar_local.py         # vinculacion con el entorno existente y Git
   scripts/                  # cadena congelada, incluida la dependencia INT002 (parche)
   herramientas/             # descargador NASA separado, documentacion y pruebas
@@ -100,7 +102,7 @@ Para trabajar con una copia nueva del repositorio público:
 ```bash
 git clone https://github.com/rperezparras/iss-georef-nocturno.git
 cd iss-georef-nocturno
-git switch --detach v0.1.0
+# Mantener main para acceder al instalador.
 ```
 
 Clonar solo recupera el código publicado; para ejecutar, véase la sección de recuperación y dependencias. Los tokens no se guardan en el repositorio ni se introducen en URLs.
@@ -109,15 +111,25 @@ Para cambios posteriores, trabajar en este repositorio, probarlos y registrar co
 
 No se versionan JPEG, TIFF, PBF, GeoPackages, resultados, `.venv`, modelos, cachés ni credenciales. `.gitignore` reduce accidentes; revisar siempre los archivos staged. El código completo del tutor no se incluye por no constar autorización de redistribución; tampoco se concede una licencia nueva sobre él. El repositorio es público, pero ello no implica una licencia automática de redistribución. El parche INT002 depende de la versión original y contiene fragmentos de contexto de integración; queda pendiente confirmar con Alejandro los permisos de redistribución del parche y la licencia del proyecto. Atribuir OSM a © OpenStreetMap contributors (ODbL), respetar los términos de las fuentes y licencias de dependencias.
 
-## Recuperación en otro equipo / reproducibilidad
+## Instalación independiente
 
-Esta versión es reproducible en la instalación operativa, no es todavía un instalador autónomo validado. Para reconstruirla se necesita acceso legítimo a ISS GeoRef 0.85.22 original, el parche INT002 y las dependencias externas. El preparador guarda en `~/ISS_GeoRef_Proyecto/archivo/versiones/` un tar.gz local con los módulos Python y pyproject de ambas copias, manifiesto INT002 y SHA256. Conservarlo en un respaldo externo seguro, separado de GitHub. No contiene el entorno virtual ni todos los datos de entrada. Hacer copia independiente de los JPEG, cachés TLE/VIIRS, extractos y referencias originales si se quiere repetir exactamente un experimento; hashes por sí solos no recuperan datos.
+Requisitos: Linux x86_64, Python 3.12, GPU NVIDIA compatible con CUDA 12.8, Git, curl y ogr2ogr.
 
-1. Clonar el repositorio público con la orden anterior y hacer checkout de la etiqueta `v0.1.0`.
-2. Recuperar la estructura operativa `ISS_GeoRef_Proyecto` con `datos/`, `scripts/`, `programas/iss-georef-main` y `programas/iss-georef-desarrollo` (copias de código respaldadas). Si se parte del original autorizado sin parche, copiarlo a una carpeta de desarrollo independiente y ejecutar `scripts/integrar_lightglue_iss_georef.py --proyecto /ruta/al/proyecto` para aplicar INT002. El parche verifica SHA256; no forzarlo sobre otra versión.
-3. Crear un entorno Python compatible (en Fénix Python 3.12) en `programas/iss-georef-desarrollo/.venv`. Usar `reproducibilidad/entorno.json` como inventario de versiones verificadas. Requiere PyTorch con CUDA compatible con la GPU/driver, torchvision, rasterio, pyproj, NumPy, OpenCV, Pillow, Skyfield/SGP4, Earth Engine API, pyogrio, GeoPandas, Shapely, OSMnx, scipy/scikit-image y dependencias de ISS GeoRef (incluida fotometría si se usa); `ogr2ogr` y `curl` del sistema. La instalación GPU no se ha validado en un segundo equipo; no aplicar a ciegas un `pip install` que sustituya PyTorch/CUDA. Fijar LightGlue oficial al commit registrado (si el árbol local estaba limpio) y conservar los pesos. No se incluye una copia de fuentes de LightGlue ni de los pesos.
-4. Restaurar los datos o permitir descargas necesarias y autenticar GEE en el nuevo equipo. Crear enlaces locales `datos` y `programas` en el checkout a las carpetas correspondientes del proyecto restaurado. No ejecutar el preparador de primer commit sobre un clon que ya tiene `.git`. Verificar los hashes del código y del motor antes de comparar resultados; si cambia el entorno, documentarlo.
-5. Repetir la regresión de París y comparar el informe. Para registrar versiones futuras, mantener el inventario del entorno y los hashes de entrada/salida que genera el coordinador.
+Desde un clon nuevo de main, con el respaldo autorizado del motor, su archivo .sha256 y los pesos preentrenados:
+
+    python3 instalar.py --backup /ruta/motor.tar.gz --pesos /ruta/checkpoints
+
+Comprobar la instalación:
+
+    python3 instalar.py --check
+
+Ejecutar:
+
+    TORCH_HOME="$PWD/.local/torch" bash run.sh /ruta/foto.JPG --assume-utc
+
+Restaurar las referencias geográficas o aprovisionarlas según las instrucciones anteriores. No se incluyen datos, credenciales, pesos ni el motor original.
+
+CONS003: reconstrucción manual y regresión binaria exacta superadas en Fénix. Instalador comprobado con --check. Pendiente probar la instalación integral automatizada en un clon vacío y en otro equipo.
 
 ## Alcance actual
 

@@ -57,3 +57,7 @@ cmp -s "datos/localizacion/INT007_3b/20261204T152346Z/candidato_01/matching/geor
 ```
 
 Resultado: CONS001 superado en Fénix con las referencias locales existentes. Los datos y productos originales no están almacenados en GitHub. Este resultado no demuestra reproducibilidad en otros equipos ni exactitud geográfica independiente: París mantiene `needs_review` y cero CP independientes. La instalación autónoma y la evaluación sobre imágenes nuevas siguen pendientes.
+
+## CONS003 — 16 de diciembre de 2026
+
+Entorno Python reconstruido desde cero en Fénix. Motor INT002 y pesos verificados. SuperPoint + LightGlue: 328 correspondencias, mediana 0 px. París: 880 inliers, RMSE interno 46.25643124814098 m. GeoTIFF idéntico byte a byte a CONS001 e INT007.3b, con el mismo SHA256. Ejecución: CONS003_3/20261216T163109Z. Instalador validado mediante --check. Pendientes instalación integral automatizada, otro hardware y validación geográfica independiente.

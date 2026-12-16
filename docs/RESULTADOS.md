@@ -15,3 +15,7 @@ Datos comunicados por el investigador en las salidas de Fénix. No se incluyen i
 - Referencia de Zaragoza PBF: `datos/referencias_regionales/83605f51f396698cffab/`. Jaccard OSM × VIIRS frente a Overpass 0.9999593782, nueve píxeles de diferencia; generación con índice y VIIRS locales 0.987 s, recuperación 0.507 s. No incluyen descarga inicial.
 
 Todas las fotografías tienen focal 400 mm y GSD teórico en nadir cercano a 6.8 m/píxel. No se ha demostrado una tasa de éxito poblacional ni rendimiento a media-alta resolución. No hay validación independiente de Madrid 2 ni París. El estado de salida es `needs_review`.
+
+## Regresión de la versión congelada
+
+La ejecución de París desde el repositorio `v0.1.0` reprodujo los indicadores y el GeoTIFF original byte a byte. Véase [CONS001: comprobaciones y SHA256](../reproducibilidad/VERIFICACION.md). No se trata de una nueva imagen de evaluación ni de una validación geográfica independiente.

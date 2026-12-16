@@ -2,9 +2,11 @@
 
 Prototipo de investigación para **geolocalizar y georreferenciar automáticamente fotografías nocturnas de la ISS de alta y media-alta resolución espacial**. Congelación del trabajo funcional INT007.3b (Madrid y París, diciembre de 2026). No es un modelo entrenado de nuevo: utiliza SuperPoint y LightGlue preentrenados, integrados en una cadena orbital y cartográfica.
 
+**Estado de reproducibilidad:** regresión de París superada en Fénix, con GeoTIFF idéntico byte a byte al de INT007.3b. [Consultar evidencia y SHA256](reproducibilidad/VERIFICACION.md). El repositorio es público; el motor original y los datos no están incluidos. La instalación autónoma todavía no está validada.
+
 ## Inicio rápido: equipo Fénix, instalación existente
 
-No reinstales paquetes ni muevas el proyecto operativo. El repositorio conserva copias exactas de los módulos del algoritmo y reutiliza mediante enlaces locales el entorno y los datos de `~/ISS_GeoRef_Proyecto`.
+No reinstales paquetes ni muevas el proyecto operativo. El repositorio conserva copias exactas de los módulos del algoritmo y reutiliza mediante enlaces locales el entorno y los datos de `~/ISS_GeoRef_Proyecto`. En Fénix, la preparación inicial ya se completó: pasa directamente a la prueba de regresión o a procesar una fotografía nueva. El comando siguiente se conserva únicamente para una primera preparación del paquete original sin Git; no debe ejecutarse sobre el repositorio actual ni sobre un clon.
 
 ```bash
 cd ~/ISS_GeoRef_Automatico
@@ -24,7 +26,7 @@ bash run.sh datos/Paris/originales/ISS064-E-6345.JPG \
     --max-candidates 3 --max-new-references 0
 ```
 
-El resultado esperado (referencia de la ejecución INT007.3b): candidato 1, NCC 0.8136, 880 inliers, cobertura fuente 89.03%, RMSE interno 46.26 m, GeoTIFF EPSG:4326. Comparar después de ejecutar: no se promete igualdad binaria con otra GPU o versiones. No hay CP independientes de París aún.
+El resultado esperado (referencia de la ejecución INT007.3b): candidato 1, NCC 0.8136, 880 inliers, cobertura fuente 89.03%, RMSE interno 46.26 m, GeoTIFF EPSG:4326. La regresión del 15 de diciembre de 2026 reprodujo exactamente estos indicadores y el GeoTIFF (véase [CONS001](reproducibilidad/VERIFICACION.md)). No se promete igualdad binaria con otra GPU o versiones. No hay CP independientes de París aún.
 
 Para Madrid, que usa una referencia histórica procedente de Overpass, utilizar `--osm-provider auto` junto con `--cache-only` (sin consultas nuevas):
 
@@ -83,31 +85,35 @@ Consultar [arquitectura](docs/ARQUITECTURA.md), [resultados](docs/RESULTADOS.md)
 
 ## GitHub: guardar la versión y sincronizar cambios
 
-Recomendación: repositorio privado nuevo `iss-georef-nocturno`, separado del repositorio de Alejandro. Revisar `git status --short --branch`, `git ls-files` y `git log -1`. Si falta identidad Git, configurar nombre y correo propios mediante `git config user.name` y `git config user.email` (sin `--global` si solo se desea para este repo), después:
+Repositorio público: https://github.com/rperezparras/iss-georef-nocturno. La rama `main` contiene el desarrollo y la documentación actualizados; la etiqueta `v0.1.0` conserva la versión científica congelada. El commit de referencia es `650130326fcf4ae86206ac094e9f3049518613a1`.
+
+En Fénix, el remoto `origin` ya está configurado. Para comprobar y sincronizar las actualizaciones:
 
 ```bash
-git commit -m "Freeze INT007.3b as v0.1.0"
-git tag -a v0.1.0 -m "Initial frozen research prototype"
+git status --short --branch
+git pull --ff-only
+git log -1 --oneline
 ```
 
-Una vez revisados los archivos y los permisos para compartir el parche, con GitHub CLI instalada y autenticada (`gh auth login` si hace falta):
+Para trabajar con una copia nueva del repositorio público:
 
 ```bash
-gh repo create iss-georef-nocturno --private --source=. --remote=origin --push
-git push origin v0.1.0
+git clone https://github.com/rperezparras/iss-georef-nocturno.git
+cd iss-georef-nocturno
+git switch --detach v0.1.0
 ```
 
-Alternativa si no se usa `gh`: crear el repositorio privado vacío desde GitHub, sin README inicial, copiar su URL SSH o HTTPS, y ejecutar `git remote add origin URL_REAL_DEL_REPOSITORIO`, `git push -u origin main`, `git push origin v0.1.0`. No introducir PAT ni secretos en URLs. La autenticación se configura localmente.
+Clonar solo recupera el código publicado; para ejecutar, véase la sección de recuperación y dependencias. Los tokens no se guardan en el repositorio ni se introducen en URLs.
 
 Para cambios posteriores, trabajar en este repositorio, probarlos y registrar commits pequeños (`git diff`, `git add <archivos concretos>`, `git commit -m "Descripcion"`, `git push`). La etiqueta v0.1.0 no debe moverse: crear una versión nueva si cambia el código. Los módulos de `~/ISS_GeoRef_Proyecto/scripts` quedan intactos; no mantener dos copias en desarrollo simultáneamente. Los datos locales siguen compartidos. El archivo de hashes de la versión congelada no se debe alterar para ocultar cambios: generar uno nuevo al publicar otra versión.
 
-No se versionan JPEG, TIFF, PBF, GeoPackages, resultados, `.venv`, modelos, cachés ni credenciales. `.gitignore` reduce accidentes; revisar siempre los archivos staged. El código completo del tutor no se incluye por no constar autorización de redistribución; tampoco se concede una licencia nueva sobre él. Mantener el repositorio privado y consultar con Alejandro antes de compartir o publicar. El parche INT002 depende de su versión original y contiene fragmentos de contexto de integración. Atribuir OSM a © OpenStreetMap contributors (ODbL), respetar los términos de las fuentes y licencias de dependencias.
+No se versionan JPEG, TIFF, PBF, GeoPackages, resultados, `.venv`, modelos, cachés ni credenciales. `.gitignore` reduce accidentes; revisar siempre los archivos staged. El código completo del tutor no se incluye por no constar autorización de redistribución; tampoco se concede una licencia nueva sobre él. El repositorio es público, pero ello no implica una licencia automática de redistribución. El parche INT002 depende de la versión original y contiene fragmentos de contexto de integración; queda pendiente confirmar con Alejandro los permisos de redistribución del parche y la licencia del proyecto. Atribuir OSM a © OpenStreetMap contributors (ODbL), respetar los términos de las fuentes y licencias de dependencias.
 
 ## Recuperación en otro equipo / reproducibilidad
 
 Esta versión es reproducible en la instalación operativa, no es todavía un instalador autónomo validado. Para reconstruirla se necesita acceso legítimo a ISS GeoRef 0.85.22 original, el parche INT002 y las dependencias externas. El preparador guarda en `~/ISS_GeoRef_Proyecto/archivo/versiones/` un tar.gz local con los módulos Python y pyproject de ambas copias, manifiesto INT002 y SHA256. Conservarlo en un respaldo externo seguro, separado de GitHub. No contiene el entorno virtual ni todos los datos de entrada. Hacer copia independiente de los JPEG, cachés TLE/VIIRS, extractos y referencias originales si se quiere repetir exactamente un experimento; hashes por sí solos no recuperan datos.
 
-1. Clonar el repositorio privado (`git clone ...`) y hacer checkout de la etiqueta `v0.1.0`.
+1. Clonar el repositorio público con la orden anterior y hacer checkout de la etiqueta `v0.1.0`.
 2. Recuperar la estructura operativa `ISS_GeoRef_Proyecto` con `datos/`, `scripts/`, `programas/iss-georef-main` y `programas/iss-georef-desarrollo` (copias de código respaldadas). Si se parte del original autorizado sin parche, copiarlo a una carpeta de desarrollo independiente y ejecutar `scripts/integrar_lightglue_iss_georef.py --proyecto /ruta/al/proyecto` para aplicar INT002. El parche verifica SHA256; no forzarlo sobre otra versión.
 3. Crear un entorno Python compatible (en Fénix Python 3.12) en `programas/iss-georef-desarrollo/.venv`. Usar `reproducibilidad/entorno.json` como inventario de versiones verificadas. Requiere PyTorch con CUDA compatible con la GPU/driver, torchvision, rasterio, pyproj, NumPy, OpenCV, Pillow, Skyfield/SGP4, Earth Engine API, pyogrio, GeoPandas, Shapely, OSMnx, scipy/scikit-image y dependencias de ISS GeoRef (incluida fotometría si se usa); `ogr2ogr` y `curl` del sistema. La instalación GPU no se ha validado en un segundo equipo; no aplicar a ciegas un `pip install` que sustituya PyTorch/CUDA. Fijar LightGlue oficial al commit registrado (si el árbol local estaba limpio) y conservar los pesos. No se incluye una copia de fuentes de LightGlue ni de los pesos.
 4. Restaurar los datos o permitir descargas necesarias y autenticar GEE en el nuevo equipo. Crear enlaces locales `datos` y `programas` en el checkout a las carpetas correspondientes del proyecto restaurado. No ejecutar el preparador de primer commit sobre un clon que ya tiene `.git`. Verificar los hashes del código y del motor antes de comparar resultados; si cambia el entorno, documentarlo.

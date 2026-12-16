@@ -2,7 +2,8 @@
 
 Objetivo: geolocalizar y georreferenciar automáticamente fotografías nocturnas ISS de alta y media-alta resolución espacial, con una definición GSD consensuada con el tutor.
 
-- Congelar el código y reproducir París en modo caché a partir del repositorio.
+- **CONS001 — Completado:** congelar el código, sincronizar con GitHub y reproducir París byte a byte en Fénix ([evidencia](../reproducibilidad/VERIFICACION.md)).
+- **CONS002 — En curso:** documentar ejecución, recuperación y dependencias; preparar y comprobar la instalación autónoma en otro equipo. La versión `v0.1.0` permanece inmutable.
 - Validar Madrid 2 y París con CP independientes; confirmar la procedencia de los cinco CP de Madrid 1.
 - Diseñar un corpus representativo de alta y media-alta resolución, incluyendo casos difíciles y fallos; separar desarrollo y evaluación por región/adquisición.
 - Integrar el aprovisionamiento PBF con el coordinador y la descarga de fotografías NASA; presupuestos, cobertura y trazabilidad.
